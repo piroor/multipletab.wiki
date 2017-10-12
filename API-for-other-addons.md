@@ -90,7 +90,8 @@ The returned response will have these two properties:
  * `selected`: An array of `tabs.Tab`s which are selected.
  * `unselected`: An array of `tabs.Tab`s which are not selected.
 
-Note that this returns selection in the active window. In other words, if you select some tabs in a window and you open a new window, this API still returns the selection in previous window until selection status is updated.
+Note that this doesn't return selection in the active window, just returns last selection.
+In other words, if you select some tabs in a window and you open a new window, this API still returns the selection in previous window until selection status is updated.
 
 
 ### Clear Selection
