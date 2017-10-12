@@ -67,6 +67,23 @@ Here are more valid examples:
 
 ## Get Selection
 
+`get-tab-selection` message requests last selection status of tabs.
+For example:
+
+```javascript
+var selection = await browser.runtime.sendMessage(kMTH_ID, {
+  type: 'get-tab-selection'
+});
+console.log(selection.selected); // [{id: 1, ...}, {id: 2, ...}, ...]
+console.log(selection.unselected); // [{id: 5, ...}, {id: 6, ...}, ...]
+```
+
+The returned response will have these two properties:
+
+ * `selected`: An array of `tabs.Tab`s which are selected.
+ * `unselected`: An array of `tabs.Tab`s which are not selected.
+
+Note that this returns selection in the active window. In other words, if you select some tabs in a window and you open a new window, this API still returns the selection in previous window until selection status is updated.
 
 
 ## Clear Selection
