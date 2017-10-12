@@ -1,13 +1,14 @@
 This describes about Multiple Tab Handler 2.x API for other WebExtensions-based addons.
 See also [old documentation about Legacy MTH 0.x](http://piro.sakura.ne.jp/xul/_multipletab.html.en#api) ([Japanese translation](http://piro.sakura.ne.jp/xul/_multipletab.html#api))
 
-
 - [Abstract](#abstract)
-- [Set Selection](#set-selection)
-- [Get Selection](#get-selection)
-- [Clear Selection](#clear-selection)
+- [Control Selection of Tabs](#control-selection-of-tabs)
+  * [Set Selection](#set-selection)
+  * [Get Selection](#get-selection)
+  * [Clear Selection](#clear-selection)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 
 
@@ -31,8 +32,9 @@ var success = await browser.runtime.sendMessage(kMTH_ID, {
 You'll receive returned value from MTH APIs as a promise.
 
 
+## Control Selection of Tabs
 
-## Set Selection
+### Set Selection
 
 `set-tab-selection` message changes selection status of tabs in a window.
 For example:
@@ -65,7 +67,7 @@ Here are more valid examples:
  * Select all tabs in the active window: `{ select: '*' }`
  * Unselect two tabs and select other three tabs in the active window: `{ unselect: [1, 2], select [5, 6, 8] }`
 
-## Get Selection
+### Get Selection
 
 `get-tab-selection` message requests last selection status of tabs.
 For example:
@@ -86,7 +88,7 @@ The returned response will have these two properties:
 Note that this returns selection in the active window. In other words, if you select some tabs in a window and you open a new window, this API still returns the selection in previous window until selection status is updated.
 
 
-## Clear Selection
+### Clear Selection
 
 `clear-tab-selection` message clears last selection status of tabs completely.
 For example:
