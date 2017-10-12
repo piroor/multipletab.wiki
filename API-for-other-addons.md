@@ -10,7 +10,7 @@ See also [old documentation about Legacy MTH 0.x](http://piro.sakura.ne.jp/xul/_
   * [Add selection menu item](#add-selection-menu-item)
   * [Remove selection menu item](#remove-selection-menu-item)
   * [Invoke the command](#invoke-the-command)
-- [How to know when MTH become getting ready?](#how-to-know-when-mth-become-getting-ready-)
+- [How to know when MTH become getting ready](#how-to-know-when-mth-become-getting-ready)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -176,7 +176,7 @@ Here is the list of properties the delivered message will have:
  * `selection`: An object which have `selected` and `unselected`. Same to the result of [`get-tab-selection`](#get-selection).
 
 
-## How to know when MTH become getting ready?
+## How to know when MTH become getting ready
 
 [Adding selection menu item](#add-selection-menu-item) will fail if your addon starts before MTH is completely initialized.
 
