@@ -6,8 +6,13 @@ See also [old documentation about Legacy MTH 0.x](http://piro.sakura.ne.jp/xul/_
   * [Set Selection](#set-selection)
   * [Get Selection](#get-selection)
   * [Clear Selection](#clear-selection)
+- [Extra selection menu items](#extra-selection-menu-items)
+  * [Add selection menu item](#add-selection-menu-item)
+  * [Remove selection menu item](#remove-selection-menu-item)
+  * [Invoke the command](#invoke-the-command)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 
 
@@ -100,3 +105,71 @@ var success = await browser.runtime.sendMessage(kMTH_ID, {
 ```
 
 This message doesn't accept any optional parameter.
+
+
+
+## Extra selection menu items
+
+Your addon can provide custom menu item for the selection menu of MTH.
+
+### Add selection menu item
+
+`add-tab-selection-command` message registers an extra command to the selection menu.
+For example:
+
+```javascript
+var success = await browser.runtime.sendMessage(kMTH_ID, {
+  type:  'add-tab-selection-command',
+  id:    'save-as-pdf',
+  title: 'Save as PDF'
+});
+```
+
+Here is the list of parameters:
+
+ * `id`(Required): A string to indicate unique ID of the command.
+ * `title`(Required): The name of the command which should appear as the label of its menu item.
+ * `always`(Optional): A boolean to indicate the command should appear even if there is no selection.
+
+### Remove selection menu item
+
+`remove-tab-selection-command` message unregisters an extra command from the selection menu.
+For example:
+
+```javascript
+var success = await browser.runtime.sendMessage(kMTH_ID, {
+  type: 'remove-tab-selection-command',
+  id:   'save-as-pdf'
+});
+```
+
+Here is the list of parameters:
+
+ * `id`(Required): A string to indicate unique ID of the command.
+
+Note that you need to remove items manually when your addon is going to be disabled or uninstalled.
+Otherwise ghost menu item will stay there even if your addon is unavailable.
+
+### Invoke the command
+
+After you add your custom command, a `tab-selection-command` message will be delivered to your addon via `browser.runtime.onMessageExternal`.
+Here is an example to invoke command by the message:
+
+```javascript
+browser.runtime.onMessageExternal.addListener(async (aMessage, aSender) => {
+  switch (aSender.id) {
+    case kMTH_ID:
+      switch (aMessage.type) {
+        case 'tab-selection-command':
+          ... // do something
+          return Promise.resolve(true);
+      }
+      break;
+  }
+});
+```
+
+Here is the list of properties the delivered message will have:
+
+ * `id`: A string which is the ID of he command.
+ * `selection`: An object which have `selected` and `unselected`. Same to the result of [`get-tab-selection`](#get-selection).
