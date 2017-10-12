@@ -2,7 +2,13 @@ This describes about Multiple Tab Handler 2.x API for other WebExtensions-based 
 See also [old documentation about Legacy MTH 0.x](http://piro.sakura.ne.jp/xul/_multipletab.html.en#api) ([Japanese translation](http://piro.sakura.ne.jp/xul/_multipletab.html#api))
 
 
+- [Abstract](#abstract)
+- [Set Selection](#set-selection)
+- [Get Selection](#get-selection)
+- [Clear Selection](#clear-selection)
+
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 
 
 
@@ -65,3 +71,13 @@ Here are more valid examples:
 
 ## Clear Selection
 
+`clear-tab-selection` message clears last selection status of tabs completely.
+For example:
+
+```javascript
+var success = await browser.runtime.sendMessage(kMTH_ID, {
+  type: 'clear-tab-selection'
+});
+```
+
+This message doesn't accept any optional parameter.
