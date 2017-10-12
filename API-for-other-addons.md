@@ -10,9 +10,9 @@ See also [old documentation about Legacy MTH 0.x](http://piro.sakura.ne.jp/xul/_
   * [Add selection menu item](#add-selection-menu-item)
   * [Remove selection menu item](#remove-selection-menu-item)
   * [Invoke the command](#invoke-the-command)
+- [How to know when MTH become getting ready?](#how-to-know-when-mth-become-getting-ready-)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 
 
@@ -174,3 +174,29 @@ Here is the list of properties the delivered message will have:
 
  * `id`: A string which is the ID of the command.
  * `selection`: An object which have `selected` and `unselected`. Same to the result of [`get-tab-selection`](#get-selection).
+
+
+## How to know when MTH become getting ready?
+
+[Adding selection menu item](#add-selection-menu-item) will fail if your addon starts before MTH is completely initialized.
+
+However, MTH caches the ID of the addon which successfully registers any selection menu item.
+MTH sends `ready` message to those addons on its startup process, so you'll re-register your selection menu item by the message.
+For example:
+
+```javascript
+browser.runtime.onMessageExternal.addListener(async (aMessage, aSender) => {
+  switch (aSender.id) {
+    case kMTH_ID:
+      switch (aMessage.type) {
+        case 'ready':
+          addMTHSelectionMenuItems(); // for second time and later
+          return Promise.resolve(true);
+      }
+      break;
+  }
+});
+addMTHSelectionMenuItems(); // for initial installation
+```
+
+Sadly MTH cannot broadcast such a `ready` message for unknown addons, so your addon's custom selection menu items won't be available until your addon is reloaded, if MTH is installed after your addon.
