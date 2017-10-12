@@ -171,5 +171,5 @@ browser.runtime.onMessageExternal.addListener(async (aMessage, aSender) => {
 
 Here is the list of properties the delivered message will have:
 
- * `id`: A string which is the ID of he command.
+ * `id`: A string which is the ID of the command.
  * `selection`: An object which have `selected` and `unselected`. Same to the result of [`get-tab-selection`](#get-selection).
