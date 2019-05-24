@@ -74,24 +74,27 @@ Here are more valid examples:
 
 ### Get Selection
 
+This API is obsolete on MTH 3.0.7 and later, and you should use `tabs.query({ highlighted: true })`.
+
 `get-tab-selection` message requests last selection status of tabs.
 For example:
 
 ```javascript
-var selection = await browser.runtime.sendMessage(kMTH_ID, {
+var selected= await browser.runtime.sendMessage(kMTH_ID, {
   type: 'get-tab-selection'
 });
-console.log(selection.selected); // [{id: 1, ...}, {id: 2, ...}, ...]
-console.log(selection.unselected); // [{id: 5, ...}, {id: 6, ...}, ...]
+console.log(selected); // [{id: 1, ...}, {id: 2, ...}, ...]
 ```
 
-The returned response will have these two properties:
+The returned response will be an array of `tabs.Tab`s which are selected on MTH 3.0.x and later. MTH 2.x returns an object with two properties: `selected` and `unselected`:
 
  * `selected`: An array of `tabs.Tab`s which are selected.
  * `unselected`: An array of `tabs.Tab`s which are not selected.
 
 Note that this doesn't return selection in the active window, just returns last selection.
 In other words, if you select some tabs in a window and you open a new window, this API still returns the selection in previous window until selection status is updated.
+
+Due to security reasons, on MTH 3.0.7 and later this API won't return tabs in private windows, and returned tabs won't have some sensitive properties: `title`, `url`, `favIconUrl` and `cookieStoreId`. To get full tab information you need to call `tabs.get()` or `tabs.query()`.
 
 
 ### Clear Selection
@@ -162,6 +165,8 @@ browser.runtime.onMessageExternal.addListener(async (aMessage, aSender) => {
     case kMTH_ID:
       switch (aMessage.type) {
         case 'tab-selection-command':
+          console.log(aMessage.selection.selected); // [{id: 1, ...}, {id: 2, ...}, ...]
+          console.log(aMessage.selection.unselected); // [{id: 5, ...}, {id: 6, ...}, ...]
           ... // do something
           return Promise.resolve(true);
       }
@@ -173,8 +178,12 @@ browser.runtime.onMessageExternal.addListener(async (aMessage, aSender) => {
 Here is the list of properties the delivered message will have:
 
  * `id`: A string which is the ID of the command.
- * `selection`: An object which have `selected` and `unselected`. Same to the result of [`get-tab-selection`](#get-selection).
+ * `windowId`: An integer which is the ID of the window.
+ * `selection`: An object which have two properties: `selected` and `unselected`.
+   * `selected`: An array of `tabs.Tab`s which are selected.
+   * `unselected`: An array of `tabs.Tab`s which are not selected.
 
+Due to security reasons, on MTH 3.0.7 and later this API won't return tabs in private windows, and returned tabs won't have some sensitive properties: `title`, `url`, `favIconUrl` and `cookieStoreId`. To get full tab information you need to call `tabs.get()` or `tabs.query()`.
 
 ## How to know when MTH become getting ready
 
